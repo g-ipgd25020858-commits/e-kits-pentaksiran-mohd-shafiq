@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cabaran Susun Corak Beg Cantik Menawan</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+    }
+    h1, h2, h3, .font-title {
+      font-family: 'Fredoka One', cursive;
+    }
+    @keyframes jatuh {
+      0% {
+        transform: translateY(0vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    .partikel-jatuh {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.8;
+      animation: jatuh 2.5s linear infinite;
+    }
+    .animate-lompat {
+      animation: lompat 1.8s ease-in-out infinite;
+    }
+    @keyframes lompat {
+      0%, 100% { transform: translateY(0) rotate(2deg); }
+      50% { transform: translateY(-12px) rotate(-2deg); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between overflow-x-hidden relative">
+
+  <!-- Hiasan Latar Belakang -->
+  <div class="absolute top-0 left-10 w-72 h-72 bg-pink-200 rounded-full mix-blend-multiply filter blur-2xl opacity-30 pointer-events-none -translate-y-12"></div>
+  <div class="absolute bottom-10 right-10 w-96 h-96 bg-indigo-200 rounded-full mix-blend-multiply filter blur-2xl opacity-30 pointer-events-none translate-y-12"></div>
+
+  <!-- Bekas Kandungan Utama -->
+  <div class="w-full max-w-5xl mx-auto px-4 py-8 flex-1 flex flex-col justify-center relative z-10">
+    
+    <!-- ======================================= -->
+    <!-- 1. SKRIN PERMULAAN                      -->
+    <!-- ======================================= -->
+    <div id="skrin-mula" class="bg-white/95 rounded-3xl p-8 md:p-12 shadow-2xl border-4 border-amber-300 text-center max-w-2xl mx-auto space-y-6">
+      <div class="inline-block bg-gradient-to-tr from-pink-400 to-amber-300 p-6 rounded-3xl rotate-3 shadow-lg animate-lompat">
+        <span class="text-6xl">🛍️</span>
+      </div>
+      
+      <div class="space-y-2">
+        <span class="bg-purple-100 text-purple-700 font-extrabold px-4 py-1.5 rounded-full text-xs uppercase tracking-widest">
+          🎨 PSV TAHUN 4 | CABARAN MULTIMEDIA
+        </span>
+        <h1 class="text-3xl md:text-5xl font-black text-slate-800 tracking-tight leading-tight">
+          Cabaran Susun Corak <br/>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-indigo-600">
+            Beg Cantik Menawan!
+          </span>
+        </h1>
+      </div>
+
+      <p class="text-slate-600 text-sm md:text-base max-w-md mx-auto leading-relaxed">
+        Selamat datang ke studio rekaan interaktif! Bantu para pelanggan kami menyusun corak beg idaman menggunakan teknik <strong>Grid Selari</strong>, <strong>Selang-Seli</strong> dan <strong>Batu Bata</strong>.
+      </p>
+
+      <div class="max-w-xs mx-auto space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-left">
+        <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest">
+          👤 Nama Pereka Seni:
+        </label>
+        <input
+          id="nama-murid-input"
+          type="text"
+          placeholder="Taip nama anda di sini..."
+          maxLength="18"
+          class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 text-sm font-semibold text-center focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition-all uppercase"
+        />
+      </div>
+
+      <button
+        onclick="mulakanMisi()"
+        class="w-full max-w-xs py-4 px-8 bg-gradient-to-r from-pink-500 to-indigo-600 hover:from-pink-600 hover:to-indigo-700 text-white font-extrabold rounded-2xl text-lg shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 active:translate-y-0"
+      >
+        MULA SUSUN CORAK! 🚀
+      </button>
+    </div>
+
+    <!-- ======================================= -->
+    <!-- 2. SKRIN UTAMA PERMAINAN                 -->
+    <!-- ======================================= -->
+    <div id="skrin-main" class="hidden grid lg:grid-cols-12 gap-6 items-stretch">
+      
+      <!-- Panel Kiri: Maklumat Pelanggan -->
+      <div class="lg:col-span-4 bg-white rounded-3xl p-6 shadow-xl border border-slate-200 flex flex-col justify-between space-y-6">
+        
+        <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+          <div class="flex flex-col">
+            <span class="text-[10px] uppercase font-bold text-slate-400">Tahap Misi</span>
+            <span id="tahap-label" class="text-sm font-black text-indigo-700">Misi 1 / 3</span>
+          </div>
+          <div class="flex items-center gap-1.5 bg-rose-50 border border-rose-100 px-3 py-1 rounded-full" id="nyawa-container">
+            <!-- Nyawa diisi dinamik oleh JS -->
+          </div>
+        </div>
+
+        <!-- Kad Tempahan Pelanggan -->
+        <div class="space-y-3 bg-gradient-to-br from-indigo-50 to-purple-50 p-4 rounded-2xl border border-indigo-100">
+          <div class="flex items-center gap-2">
+            <span class="text-3xl">🙋‍♀️</span>
+            <div>
+              <h3 class="font-extrabold text-[10px] text-slate-400 uppercase tracking-widest">Pesanan Khas</h3>
+              <h4 id="nama-tahap" class="font-black text-indigo-900 text-md leading-tight">...</h4>
+            </div>
+          </div>
+          <p id="cerita-tahap" class="text-slate-600 text-xs leading-relaxed italic">...</p>
+          <div class="bg-white/80 border border-indigo-200/60 p-2 rounded-xl">
+            <span class="text-[10px] font-bold text-indigo-800 block">Jenis Susunan Teknik:</span>
+            <span class="text-xs font-extrabold text-slate-700 flex items-center gap-1.5 mt-0.5">
+              Susunan <span id="teknik-seni-label">...</span>
+              <span id="ikon-sasaran" class="inline-block scale-75"></span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Acuan Stamp (Alatan Capan) -->
+        <div class="space-y-3">
+          <span class="text-xs font-extrabold text-slate-500 uppercase tracking-wider block">🎨 Kit Blok Cetakan</span>
+          <p class="text-[11px] text-slate-400">Pilih motif, kemudian tekap pada petak beg bertanda tanya (?):</p>
+          <div id="pilihan-alat-container" class="grid grid-cols-1 gap-2.5">
+            <!-- Pilihan alat diisi oleh JS -->
+          </div>
+        </div>
+
+        <!-- Tindakan Semakan -->
+        <div class="space-y-2 pt-4 border-t border-slate-100">
+          <button
+            onclick="sahkanCorak()"
+            class="w-full py-3.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-extrabold rounded-2xl text-sm shadow-md transition-all"
+          >
+            Hantar & Semak Susunan ✔️
+          </button>
+          <button
+            onclick="tetapkanSemulaTahap()"
+            class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-500 font-bold rounded-xl text-xs transition-colors"
+          >
+            Padam Lukisan & Tekap Semula
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Panel Kanan: Reka Bentuk Beg Interaktif -->
+      <div class="lg:col-span-8 bg-gradient-to-br from-amber-50 to-yellow-100/30 rounded-3xl p-6 md:p-8 shadow-xl border border-slate-200 flex flex-col items-center justify-center relative min-h-[500px]">
+        
+        <!-- Petunjuk Markah -->
+        <div id="skor-label" class="absolute top-4 right-4 bg-amber-400 text-amber-950 font-extrabold text-xs px-3.5 py-1.5 rounded-full shadow-sm flex items-center gap-1">
+          ⭐ 0 MATA
+        </div>
+
+        <!-- Butang Bantuan Cikgu -->
+        <div class="absolute top-4 left-4">
+          <button 
+            onclick="paparBantuan()"
+            class="w-8 h-8 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-600 text-xs font-bold hover:bg-indigo-100 flex items-center justify-center transition-colors shadow-sm"
+            title="Klik untuk bantuan"
+          >
+            ❓
+          </button>
+        </div>
+
+        <!-- Reka Bentuk Beg Visual -->
+        <div class="relative w-72 md:w-80 flex flex-col items-center">
+          
+          <!-- Pemegang Beg -->
+          <div id="pemegang-beg-container" class="h-14 w-full relative flex justify-center items-end">
+            <!-- Diisi secara dinamik oleh JS -->
+          </div>
+
+          <!-- Badan Beg -->
+          <div
+            id="badan-beg"
+            class="w-full aspect-[4/5] border-4 border-slate-800 shadow-xl relative overflow-hidden flex flex-col p-6 justify-center"
+          >
+            <!-- Efek Garisan Kertas diletakkan secara dinamik -->
+            <div id="efek-kertas" class="absolute inset-x-0 bottom-12 border-t-2 border-dashed border-slate-800/15 h-8 bg-black/5 pointer-events-none hidden"></div>
+
+            <!-- Bekas Grid Motif -->
+            <div id="canvas-grid" class="relative z-10 w-full aspect-square">
+              <!-- Grid sel-sel diisi secara dinamik -->
+            </div>
+
+            <!-- Lencana Studio -->
+            <div class="absolute bottom-2 left-1/2 -translate-x-1/2 bg-slate-800 text-[9px] text-white py-0.5 px-3 rounded uppercase tracking-wider font-bold z-20">
+              REKAAN ADIWIRA
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Banner Maklumbalas Dinamik -->
+        <div id="banner-mesej" class="hidden mt-6 p-4 rounded-2xl text-xs md:text-sm font-semibold max-w-md text-center shadow-md border">
+          <!-- Mesej maklumbalas -->
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ======================================= -->
+    <!-- 3. SKRIN VICTORY (Kemenangan Sijil)    -->
+    <!-- ======================================= -->
+    <div id="skrin-tamat" class="hidden bg-white rounded-3xl p-8 md:p-12 shadow-2xl border-4 border-yellow-400 text-center max-w-2xl mx-auto space-y-6 relative overflow-hidden">
+      <!-- Partikel confetti akan dijanakan di sini secara dinamik -->
+      <div id="confetti-container" class="absolute inset-0 pointer-events-none"></div>
+
+      <div class="inline-block bg-yellow-400 p-5 rounded-full shadow-lg animate-bounce">
+        <span class="text-6xl">🎓</span>
+      </div>
+
+      <div class="space-y-1">
+        <h2 class="text-3xl font-black text-slate-800">Syabas, <span id="nama-pemenang" class="text-indigo-600">Murid</span>!</h2>
+        <p class="text-indigo-600 font-extrabold text-sm uppercase tracking-wider">
+          🏆 Anda Merupakan Pakar Pereka Corak Terancang!
+        </p>
+      </div>
+
+      <p class="text-slate-600 text-sm max-w-md mx-auto leading-relaxed">
+        Anda telah berjaya menyelesaikan kesemua pesanan beg dengan kemahiran struktur susunan yang tepat dan menarik.
+      </p>
+
+      <!-- Sijil Penghargaan -->
+      <div class="border-8 border-double border-slate-800 p-6 rounded-2xl bg-amber-50/50 max-w-lg mx-auto shadow-inner relative space-y-4">
+        <span class="absolute top-2 right-4 text-3xl opacity-20">🌟</span>
+        <span class="absolute bottom-2 left-4 text-3xl opacity-20">🌟</span>
+        
+        <div class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">
+          Sijil Penghargaan Seni PSV
+        </div>
+        
+        <h3 class="font-serif text-2xl font-extrabold text-slate-800 italic">
+          Adiwira Corak Terancang
+        </h3>
+
+        <div class="border-b-2 border-slate-800/20 w-32 mx-auto my-1"></div>
+
+        <p class="text-xs text-slate-600">
+          Dengan ini diperakui dan disahkan bahawa,
+        </p>
+        
+        <h4 id="nama-sijil" class="text-xl font-black text-indigo-800 uppercase underline tracking-wider">
+          PEREKA CILIK
+        </h4>
+
+        <p class="text-[11px] text-slate-600 max-w-sm mx-auto leading-relaxed">
+          telah menunjukkan pemahaman jitu dalam teknik susunan **Grid Selari, Selang-Seli, dan Batu Bata** bagi rekaan **Beg Cantik Menawan** (Tahun 4).
+        </p>
+
+        <div class="flex justify-between items-end text-[10px] text-slate-400 pt-3">
+          <span id="sijil-id" class="font-mono">ID: PSV-T4-82930</span>
+          <span class="font-semibold text-slate-600">Sistem PSV Pintar</span>
+        </div>
+      </div>
+
+      <button
+        onclick="tetapkanSemulaKeseluruhan()"
+        class="py-3.5 px-8 bg-gradient-to-r from-pink-500 to-indigo-600 text-white font-extrabold rounded-2xl text-sm shadow-md transition-all"
+      >
+        Main Semula & Teroka Corak Baru 🔄
+      </button>
+    </div>
+
+    <!-- ======================================= -->
+    <!-- 4. SKRIN GAGAL (Kelemahan Nyawa)        -->
+    <!-- ======================================= -->
+    <div id="skrin-gagal" class="hidden bg-white rounded-3xl p-8 md:p-12 shadow-2xl border-4 border-rose-400 text-center max-w-md mx-auto space-y-6">
+      <span class="text-6xl block animate-pulse">😿</span>
+      
+      <div class="space-y-1">
+        <h3 class="text-2xl font-black text-slate-800">Cuba Lagi, <span id="nama-gagal">Murid</span>!</h3>
+        <p class="text-rose-500 font-extrabold text-xs uppercase tracking-wide">Cabaran Belum Berakhir</p>
+      </div>
+
+      <p class="text-slate-600 text-xs md:text-sm leading-relaxed">
+        Mungkin susunan corak terancang memerlukan sedikit latihan tambahan. Jom baca semula petunjuk cikgu dan cuba sekali lagi!
+      </p>
+
+      <div class="flex flex-col gap-2 pt-2">
+        <button
+          onclick="ulangTahapSemasa()"
+          class="py-3 px-6 bg-rose-500 hover:bg-rose-600 text-white font-bold rounded-xl text-xs shadow-md transition-colors"
+        >
+          Cuba Tahap Ini Semula 🔄
+        </button>
+        <button
+          onclick="tetapkanSemulaKeseluruhan()"
+          class="py-2.5 px-6 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold rounded-xl text-xs transition-colors"
+        >
+          Ke Halaman Utama
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Pengepala Bawah -->
+  <footer class="bg-slate-900 text-slate-500 py-4 text-center text-xs mt-12 border-t border-slate-800 relative z-10">
+    <p>
+      🎯 Dibina khas untuk kurikulum Pendidikan Seni Visual (PSV) Tahun 4 • KSSR Semakan
+    </p>
+  </footer>
+
+  <!-- ======================================= -->
+  <!-- SKRIPT PEMPROSESAN LOGIK PERMAINAN      -->
+  <!-- ======================================= -->
+  <script>
+    // --- JANAAN BUNYI MULTIMEDIA (Web Audio API) ---
+    function mainkanBunyi(jenis) {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        const ctx = new AudioContext();
+        
+        switch (jenis) {
+          case 'klik': {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.frequency.setValueAtTime(450, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(900, ctx.currentTime + 0.08);
+            gain.gain.setValueAtTime(0.08, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.08);
+            break;
+          }
+          case 'betul': {
+            const now = ctx.currentTime;
+            const kord = [523.25, 659.25, 783.99, 1046.50]; // Arpeggio C Major
+            kord.forEach((freq, idx) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+              gain.gain.setValueAtTime(0.08, now + idx * 0.08);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+              osc.start(now + idx * 0.08);
+              osc.stop(now + idx * 0.08 + 0.25);
+            });
+            break;
+          }
+          case 'salah': {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(160, ctx.currentTime);
+            osc.frequency.linearRampToValueAtTime(100, ctx.currentTime + 0.25);
+            gain.gain.setValueAtTime(0.12, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.25);
+            break;
+          }
+          case 'menang': {
+            const now = ctx.currentTime;
+            const notaMelodi = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50, 1318.51];
+            notaMelodi.forEach((freq, idx) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+              gain.gain.setValueAtTime(0.08, now + idx * 0.07);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.35);
+              osc.start(now + idx * 0.07);
+              osc.stop(now + idx * 0.07 + 0.35);
+            });
+            break;
+          }
+        }
+      } catch (err) {
+        // Disekat oleh dasar pelayar sebelum interaksi murid
+      }
+    }
+
+    // --- STRUKTUR DATA MOTIF RENDERER ---
+    function dapatkanMotifHTML(jenis, warna, saiz = 32) {
+      switch (jenis) {
+        case 'bunga':
+          return `
+            <svg width="${saiz}" height="${saiz}" viewBox="0 0 100 100" class="drop-shadow-sm">
+              <circle cx="50" cy="50" r="16" fill="#ffd166" />
+              <circle cx="50" cy="22" r="16" fill="${warna}" />
+              <circle cx="50" cy="78" r="16" fill="${warna}" />
+              <circle cx="22" cy="50" r="16" fill="${warna}" />
+              <circle cx="78" cy="50" r="16" fill="${warna}" />
+              <circle cx="30" cy="30" r="14" fill="${warna}" opacity="0.95" />
+              <circle cx="70" cy="30" r="14" fill="${warna}" opacity="0.95" />
+              <circle cx="30" cy="70" r="14" fill="${warna}" opacity="0.95" />
+              <circle cx="70" cy="70" r="14" fill="${warna}" opacity="0.95" />
+            </svg>
+          `;
+        case 'daun':
+          return `
+            <svg width="${saiz}" height="${saiz}" viewBox="0 0 100 100" class="drop-shadow-sm">
+              <path d="M50,10 Q85,45 50,90 Q15,45 50,10 Z" fill="${warna}" />
+              <path d="M50,15 L50,85" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.6" />
+              <path d="M50,32 L68,22" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+              <path d="M50,48 L32,38" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+              <path d="M50,64 L68,54" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+            </svg>
+          `;
+        case 'bintang':
+          return `
+            <svg width="${saiz}" height="${saiz}" viewBox="0 0 100 100" class="drop-shadow-sm">
+              <polygon points="50,5 64,36 98,36 70,57 81,91 50,70 19,91 30,57 2,36 36,36" fill="${warna}" />
+              <circle cx="50" cy="51" r="8" fill="#ffffff" opacity="0.7" />
+            </svg>
+          `;
+        case 'rama':
+          return `
+            <svg width="${saiz}" height="${saiz}" viewBox="0 0 100 100" class="drop-shadow-sm">
+              <path d="M48,50 Q12,18 26,42 Q12,72 48,55 Z" fill="${warna}" />
+              <path d="M52,50 Q88,18 74,42 Q88,72 52,55 Z" fill="${warna}" />
+              <rect x="47" y="22" width="6" height="56" rx="3" fill="#2d3436" />
+              <circle cx="50" cy="18" r="5" fill="#2d3436" />
+              <path d="M49,16 Q42,6 38,8" stroke="#2d3436" stroke-width="2" fill="none" />
+              <path d="M51,16 Q58,6 62,8" stroke="#2d3436" stroke-width="2" fill="none" />
+            </svg>
+          `;
+        default:
+          return '';
+      }
+    }
+
+    // --- STRUKTUR CABARAN TAHAP ---
+    const senaraiTahap = {
+      1: {
+        namaTahap: "Cabaran Grid Selari (Puan Maria)",
+        teknikSeni: "Grid Selari",
+        cerita: "Puan Maria inginkan beg kertas bertemakan keceriaan dengan corak Grid Selari. Sila penuhkan ruang tanda tanya (?) menggunakan Motif Bunga Merah.",
+        bentukBeg: "kertas",
+        warnaBeg: "#fff9db",
+        motifSasaran: "bunga",
+        warnaSasaran: "#ff6b6b",
+        ukuranGrid: 3,
+        kerangka: [
+          [1, 0, 1],
+          [0, 1, 0],
+          [1, 0, 1]
+        ],
+        ciptaSasaran: (r, c) => ({ jenis: "bunga", warna: "#ff6b6b" }),
+        petunjuk: "Dalam Susunan Grid Selari, semua baris dan lajur mestilah mempunyai motif yang diletakkan secara tegak dan mendatar selari."
+      },
+      2: {
+        namaTahap: "Cabaran Selang-Seli (Cikgu Rauf)",
+        teknikSeni: "Selang-Seli",
+        cerita: "Cikgu Rauf mahu beg sandang yang berselang-seli antara motif alam dan geometri. Lengkapkan ruang dengan Bunga Kuning dan Daun Hijau secara berselang-seli.",
+        bentukBeg: "sandang",
+        warnaBeg: "#e6fcf5",
+        motifSasaran: "daun",
+        warnaSasaran: "#20c997",
+        ukuranGrid: 4,
+        kerangka: [
+          [1, 0, 1, 0],
+          [0, 1, 0, 1],
+          [1, 0, 1, 0],
+          [0, 1, 0, 1]
+        ],
+        ciptaSasaran: (r, c) => {
+          if ((r + c) % 2 === 0) {
+            return { jenis: "bunga", warna: "#ffd43b" };
+          } else {
+            return { jenis: "daun", warna: "#20c997" };
+          }
+        },
+        petunjuk: "Susunan Selang-Seli menggilirkan dua jenis motif yang berbeza atau dua warna berbeza di setiap petak secara berperingkat."
+      },
+      3: {
+        namaTahap: "Cabaran Batu Bata (Kak Shima)",
+        teknikSeni: "Batu Bata",
+        cerita: "Kak Shima memesan beg tangan anggun bercorak Batu Bata menggunakan motif bintang berkilau. Isikan ruang kosong bermotif Bintang Biru.",
+        bentukBeg: "tangan",
+        warnaBeg: "#f3f0ff",
+        motifSasaran: "bintang",
+        warnaSasaran: "#339af0",
+        ukuranGrid: 4,
+        kerangka: [
+          [1, 0, 1],
+          [0, 1, 0],
+          [1, 0, 1],
+          [0, 1, 0]
+        ],
+        ciptaSasaran: (r, c) => ({ jenis: "bintang", warna: "#339af0" }),
+        petunjuk: "Bagi Susunan Batu Bata, susun atur motif di baris kedua haruslah berganjak sedikit dan diletakkan di celah-celah motif baris pertama."
+      }
+    };
+
+    // --- VARIABEL KEADAAN AKTIF GAME ---
+    let tahap = 1;
+    let namaMurid = '';
+    let alatDipilih = null;
+    let papanGrid = [];
+    let skor = 0;
+    let nyawa = 3;
+
+    // --- PENGURUSAN PAPARAN SKRIN ---
+    function tunjukSkrin(skrinId) {
+      document.getElementById('skrin-mula').classList.add('hidden');
+      document.getElementById('skrin-main').classList.add('hidden');
+      document.getElementById('skrin-tamat').classList.add('hidden');
+      document.getElementById('skrin-gagal').classList.add('hidden');
+
+      document.getElementById(skrinId).classList.remove('hidden');
+    }
+
+    // --- MEMULAKAN MISI ---
+    function mulakanMisi() {
+      const inputNama = document.getElementById('nama-murid-input').value;
+      if (!inputNama.trim()) {
+        mainkanBunyi('salah');
+        alert("Sila masukkan nama anda sebelum melangkah masuk ke studio!");
+        return;
+      }
+      namaMurid = inputNama;
+      mainkanBunyi('klik');
+      tahap = 1;
+      skor = 0;
+      tunjukSkrin('skrin-main');
+      pasangTahap(tahap);
+    }
+
+    // --- MEMASANG KANDUNGAN TAHAP ---
+    function pasangTahap(nomborTahap) {
+      const dataTahap = senaraiTahap[nomborTahap];
+      
+      // Update Texts
+      document.getElementById('tahap-label').innerText = `Misi ${nomborTahap} / 3`;
+      document.getElementById('nama-tahap').innerText = dataTahap.namaTahap;
+      document.getElementById('cerita-tahap').innerText = dataTahap.cerita;
+      document.getElementById('teknik-seni-label').innerText = dataTahap.teknikSeni;
+      document.getElementById('ikon-sasaran').innerHTML = dapatkanMotifHTML(dataTahap.motifSasaran, dataTahap.warnaSasaran, 22);
+      document.getElementById('skor-label').innerText = `⭐ ${skor} MATA`;
+
+      // Reset Nyawa UI
+      kemaskiniNyawaUI();
+
+      // Reset Mesej
+      sembunyikanMesej();
+
+      // Pasang Beg Body & Pemegang
+      pasangBegKhas(dataTahap);
+
+      // Sediakan Struktur Grid Corak
+      papanGrid = dataTahap.kerangka.map((baris, rIdx) => 
+        baris.map((sel, cIdx) => {
+          if (sel === 1) {
+            return { ...dataTahap.ciptaSasaran(rIdx, cIdx), dikunci: true };
+          }
+          return { jenis: null, warna: null, dikunci: false };
+        })
+      );
+
+      // Bina Grid HTML
+      binaGridSeniHTML(dataTahap);
+
+      // Pasang Blok Pilihan Cetakan
+      binaPilihanAlatSeni(nomborTahap);
+      alatDipilih = null;
+    }
+
+    // --- BINA GRID ELEMEN DALAM BEG ---
+    function binaGridSeniHTML(dataTahap) {
+      const canvasGrid = document.getElementById('canvas-grid');
+      canvasGrid.innerHTML = ''; // Kosongkan lama
+
+      if (tahap !== 3) {
+        // Grid Standard (Tahap 1 & 2)
+        canvasGrid.className = "grid gap-3 w-full aspect-square relative z-10";
+        canvasGrid.style.gridTemplateColumns = `repeat(${dataTahap.ukuranGrid}, minmax(0, 1fr))`;
+        canvasGrid.style.gridTemplateRows = `repeat(${dataTahap.ukuranGrid}, minmax(0, 1fr))`;
+
+        papanGrid.forEach((row, rIdx) => {
+          row.forEach((cell, cIdx) => {
+            const petak = document.createElement('div');
+            petak.id = `petak-${rIdx}-${cIdx}`;
+            petak.onclick = () => sentuhPetakBeg(rIdx, cIdx);
+            
+            // Set Style Classes
+            petak.className = `relative aspect-square rounded-xl border flex items-center justify-center transition-all cursor-pointer ${
+              cell.dikunci
+                ? 'bg-white/45 border-slate-700/10'
+                : 'bg-white/85 border-dashed border-slate-400 hover:border-indigo-400 hover:bg-white'
+            }`;
+
+            if (cell.jenis) {
+              petak.innerHTML = `<div class="transform scale-95">${dapatkanMotifHTML(cell.jenis, cell.warna, tahap === 2 ? 30 : 40)}</div>`;
+            } else {
+              petak.innerHTML = `<span class="text-xl md:text-2xl font-black text-slate-400/50 animate-pulse">?</span>`;
+            }
+
+            canvasGrid.appendChild(petak);
+          });
+        });
+
+      } else {
+        // Batu Bata Row Layout (Tahap 3)
+        canvasGrid.className = "space-y-3 w-full relative z-10";
+        canvasGrid.style.gridTemplateColumns = '';
+        canvasGrid.style.gridTemplateRows = '';
+
+        papanGrid.forEach((row, rIdx) => {
+          const rowCont = document.createElement('div');
+          const isOffset = rIdx % 2 !== 0;
+          rowCont.className = `flex gap-3.5 justify-center ${isOffset ? 'translate-x-5' : '-translate-x-5'}`;
+
+          row.forEach((cell, cIdx) => {
+            const petak = document.createElement('div');
+            petak.id = `petak-${rIdx}-${cIdx}`;
+            petak.onclick = () => sentuhPetakBeg(rIdx, cIdx);
+            petak.className = `relative w-16 h-16 rounded-lg border flex items-center justify-center transition-all cursor-pointer ${
+              cell.dikunci
+                ? 'bg-white/45 border-slate-700/10'
+                : 'bg-white/85 border-dashed border-slate-400 hover:border-indigo-400 hover:bg-white'
+            }`;
+
+            if (cell.jenis) {
+              petak.innerHTML = `<div class="transform scale-90">${dapatkanMotifHTML(cell.jenis, cell.warna, 32)}</div>`;
+            } else {
+              petak.innerHTML = `<span class="text-lg font-black text-slate-400/50 animate-pulse">?</span>`;
+            }
+
+            rowCont.appendChild(petak);
+          });
+          canvasGrid.appendChild(rowCont);
+        });
+      }
+    }
+
+    // --- BINA PILIHAN ALAT SENI ---
+    function binaPilihanAlatSeni(nomborTahap) {
+      const container = document.getElementById('pilihan-alat-container');
+      container.innerHTML = '';
+
+      let senaraiAlat = [];
+      if (nomborTahap === 1) {
+        senaraiAlat = [
+          { jenis: 'bunga', warna: '#ff6b6b', ulasan: 'Bunga Merah (Sasaran)' },
+          { jenis: 'daun', warna: '#51cf66', ulasan: 'Daun Hijau' },
+          { jenis: 'bintang', warna: '#ffd43b', ulasan: 'Bintang Kuning' }
+        ];
+      } else if (nomborTahap === 2) {
+        senaraiAlat = [
+          { jenis: 'bunga', warna: '#ffd43b', ulasan: 'Bunga Kuning (Sasaran A)' },
+          { jenis: 'daun', warna: '#20c997', ulasan: 'Daun Hijau (Sasaran B)' },
+          { jenis: 'rama', warna: '#be4bdb', ulasan: 'Rama-rama Ungu' }
+        ];
+      } else {
+        senaraiAlat = [
+          { jenis: 'bintang', warna: '#339af0', ulasan: 'Bintang Biru (Sasaran)' },
+          { jenis: 'daun', warna: '#40c057', ulasan: 'Daun Hijau' },
+          { jenis: 'bunga', warna: '#ff8787', ulasan: 'Bunga Merah Jambu' }
+        ];
+      }
+
+      senaraiAlat.forEach((alat, idx) => {
+        const btn = document.createElement('button');
+        btn.id = `alat-${idx}`;
+        btn.onclick = () => {
+          mainkanBunyi('klik');
+          pilihAlatSeni(alat, idx);
+        };
+        btn.className = "p-3 rounded-xl border-2 text-left flex items-center justify-between transition-all border-slate-200 hover:bg-slate-50 text-slate-600";
+        btn.innerHTML = `
+          <span class="text-xs font-bold">${alat.ulasan}</span>
+          <div class="bg-white p-1 rounded-lg border border-slate-100">
+            ${dapatkanMotifHTML(alat.jenis, alat.warna, 24)}
+          </div>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    // ---PILIH ALAT KETIKA BERMAIN ---
+    function pilihAlatSeni(alat, index) {
+      alatDipilih = alat;
+      
+      // Clear previous styles
+      const buttons = document.getElementById('pilihan-alat-container').children;
+      for (let btn of buttons) {
+        btn.className = "p-3 rounded-xl border-2 text-left flex items-center justify-between transition-all border-slate-200 hover:bg-slate-50 text-slate-600";
+      }
+
+      // Set active style
+      const activeBtn = document.getElementById(`alat-${index}`);
+      activeBtn.className = "p-3 rounded-xl border-2 text-left flex items-center justify-between transition-all border-indigo-600 bg-indigo-50 font-bold text-indigo-900 shadow-sm";
+    }
+
+    // --- REKAAN PEMEGANG & BENTUK BEG ---
+    function pasangBegKhas(dataTahap) {
+      const pemegangContainer = document.getElementById('pemegang-beg-container');
+      const badanBeg = document.getElementById('badan-beg');
+      const efekKertas = document.getElementById('efek-kertas');
+
+      badanBeg.style.backgroundColor = dataTahap.warnaBeg;
+
+      // Reset styles
+      badanBeg.className = "w-full aspect-[4/5] border-4 border-slate-800 shadow-xl relative overflow-hidden flex flex-col p-6 justify-center";
+      efekKertas.classList.add('hidden');
+
+      if (dataTahap.bentukBeg === 'kertas') {
+        badanBeg.classList.add('rounded-b-lg');
+        efekKertas.classList.remove('hidden');
+        pemegangContainer.innerHTML = `
+          <svg width="120" height="50" viewBox="0 0 120 50" class="absolute bottom-[-1px]">
+            <path d="M10,50 Q60,5 110,50" fill="none" stroke="#5d4037" stroke-width="6" stroke-linecap="round" />
+          </svg>
+        `;
+      } else if (dataTahap.bentukBeg === 'sandang') {
+        badanBeg.classList.add('rounded-b-3xl');
+        pemegangContainer.innerHTML = `
+          <svg width="140" height="50" viewBox="0 0 140 50" class="absolute bottom-[-1px]">
+            <path d="M20,50 Q70,5 120,50" fill="none" stroke="#16a085" stroke-width="8" stroke-linecap="round" />
+          </svg>
+        `;
+      } else {
+        badanBeg.classList.add('rounded-t-[80px]');
+        pemegangContainer.innerHTML = `
+          <div class="w-20 h-10 border-4 border-slate-800 bg-transparent rounded-t-full absolute bottom-[-1px]"></div>
+        `;
+      }
+    }
+
+    // --- KLIK PETAK BEG UNTUK TEKAP ---
+    function sentuhPetakBeg(rIdx, cIdx) {
+      if (papanGrid[rIdx][cIdx].dikunci) return;
+
+      if (!alatDipilih) {
+        mainkanBunyi('salah');
+        paparMesej("⚠️ Sila pilih alat cetakan terlebih dahulu di ruangan kanan!", 'silap');
+        return;
+      }
+
+      mainkanBunyi('klik');
+      
+      const petakElement = document.getElementById(`petak-${rIdx}-${cIdx}`);
+      const selSeni = papanGrid[rIdx][cIdx];
+
+      if (selSeni.jenis === alatDipilih.jenis && selSeni.warna === alatDipilih.warna) {
+        papanGrid[rIdx][cIdx] = { jenis: null, warna: null, dikunci: false };
+        petakElement.className = "relative aspect-square rounded-xl border flex items-center justify-center transition-all cursor-pointer bg-white/85 border-dashed border-slate-400 hover:border-indigo-400 hover:bg-white";
+        petakElement.innerHTML = `<span class="text-xl md:text-2xl font-black text-slate-400/50 animate-pulse">?</span>`;
+      } else {
+        papanGrid[rIdx][cIdx] = { jenis: alatDipilih.jenis, warna: alatDipilih.warna, dikunci: false };
+        petakElement.className = "relative aspect-square rounded-xl border flex items-center justify-center transition-all cursor-pointer bg-white border-indigo-500 ring-2 ring-indigo-100";
+        petakElement.innerHTML = `<div class="transform scale-95">${dapatkanMotifHTML(alatDipilih.jenis, alatDipilih.warna, tahap === 2 ? 30 : 40)}</div>`;
+      }
+
+      sembunyikanMesej();
+    }
+
+    // --- SAHKAN PEMASANGAN CORAK ---
+    function sahkanCorak() {
+      const sasaranTahap = dataTahapSemasa();
+      let betulSemua = true;
+
+      for (let r = 0; r < papanGrid.length; r++) {
+        for (let c = 0; c < papanGrid[r].length; c++) {
+          const petakSeni = papanGrid[r][c];
+          const jawapanSari = sasaranTahap.ciptaSasaran(r, c);
+          
+          if (petakSeni.jenis !== jawapanSari.jenis || petakSeni.warna !== jawapanSari.warna) {
+            betulSemua = false;
+            break;
+          }
+        }
+      }
+
+      if (betulSemua) {
+        mainkanBunyi('betul');
+        skor += 150;
+        cetusConfettiKemenangan();
+        paparMesej(`🌟 SYABAS! Susunan ${sasaranTahap.teknikSeni} ini 100% sempurna! Beg nampak sangat kemas dan indah!`, 'jaya');
+        
+        setTimeout(() => {
+          if (tahap < 3) {
+            tahap += 1;
+            pasangTahap(tahap);
+          } else {
+            mainkanBunyi('menang');
+            paparKejayaanSijil();
+          }
+        }, 4000);
+
+      } else {
+        mainkanBunyi('salah');
+        nyawa -= 1;
+        kemaskiniNyawaUI();
+        
+        if (nyawa <= 0) {
+          paparMesej("😢 Sayangnya baki nyawa telah habis. Jangan sedih, mari ulang kaji dan cuba lagi!", 'silap');
+          setTimeout(() => {
+            document.getElementById('nama-gagal').innerText = namaMurid;
+            tunjukSkrin('skrin-gagal');
+          }, 3000);
+        } else {
+          paparMesej(`❌ Alamak, susunan corak ${sasaranTahap.teknikSeni} belum tepat. Periksa susunan baris semula! Baki Nyawa: ${nyawa} ❤️`, 'silap');
+        }
+      }
+    }
+
+    // --- STRUKTUR DATA UTAMA TAHAP SELESAI ---
+    function dataTahapSemasa() {
+      return senaraiTahap[tahap];
+    }
+
+    // --- MAKLUMBALAS BANNER ---
+    function paparMesej(teks, jenis) {
+      const banner = document.getElementById('banner-mesej');
+      banner.innerText = teks;
+      banner.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200', 'bg-rose-50', 'text-rose-800', 'border-rose-200');
+
+      if (jenis === 'jaya') {
+        banner.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+      } else {
+        banner.classList.add('bg-rose-50', 'text-rose-800', 'border-rose-200');
+      }
+    }
+
+    function sembunyikanMesej() {
+      document.getElementById('banner-mesej').classList.add('hidden');
+    }
+
+    function kemaskiniNyawaUI() {
+      const nyawaContainer = document.getElementById('nyawa-container');
+      nyawaContainer.innerHTML = '';
+      for (let i = 0; i < 3; i++) {
+        const hati = document.createElement('span');
+        hati.className = `text-sm ${i < nyawa ? 'text-rose-500' : 'text-slate-200'}`;
+        hati.innerText = '❤️';
+        nyawaContainer.appendChild(hati);
+      }
+    }
+
+    // --- TETAPKAN SEMULA TAHAP AKTIF ---
+    function tetapkanSemulaTahap() {
+      pasangTahap(tahap);
+    }
+
+    function ulangTahapSemasa() {
+      nyawa = 3;
+      tunjukSkrin('skrin-main');
+      pasangTahap(tahap);
+    }
+
+    function tetapkanSemulaKeseluruhan() {
+      tahap = 1;
+      skor = 0;
+      nyawa = 3;
+      document.getElementById('nama-murid-input').value = '';
+      tunjukSkrin('skrin-mula');
+    }
+
+    // --- DIALOG BANTUAN CIKGU ---
+    function paparBantuan() {
+      mainkanBunyi('klik');
+      alert(`💡 Panduan Guru Seni:\n\n${dataTahapSemasa().petunjuk}`);
+    }
+
+    // --- RENDER SIJIL TAMAT ---
+    function paparKejayaanSijil() {
+      document.getElementById('nama-pemenang').innerText = namaMurid;
+      document.getElementById('nama-sijil').innerText = namaMurid;
+      document.getElementById('sijil-id').innerText = `ID: PSV-T4-${Math.floor(Math.random() * 90000 + 10000)}`;
+      tunjukSkrin('skrin-tamat');
+      janaConfettiSijil();
+    }
+
+    // --- CONFETTI KREATIF ---
+    function cetusConfettiKemenangan() {
+      const container = document.body;
+      for (let i = 0; i < 30; i++) {
+        const partikel = document.createElement('div');
+        partikel.className = 'partikel-jatuh';
+        partikel.style.left = `${Math.random() * 100}vw`;
+        partikel.style.top = `${Math.random() * -20}px`;
+        partikel.style.width = `${Math.random() * 12 + 6}px`;
+        partikel.style.height = partikel.style.width;
+        partikel.style.backgroundColor = ['#ff6b6b', '#51cf66', '#339af0', '#fcc419', '#cc5de8', '#ff922b'][Math.floor(Math.random() * 6)];
+        partikel.style.animationDuration = `${Math.random() * 1.5 + 1.5}s`;
+        container.appendChild(partikel);
+        
+        setTimeout(() => partikel.remove(), 3000);
+      }
+    }
+
+    function janaConfettiSijil() {
+      const sCont = document.getElementById('confetti-container');
+      sCont.innerHTML = '';
+      for (let i = 0; i < 40; i++) {
+        const partikel = document.createElement('div');
+        partikel.className = 'partikel-jatuh';
+        partikel.style.left = `${Math.random() * 100}%`;
+        partikel.style.top = `${Math.random() * -10}%`;
+        partikel.style.width = `${Math.random() * 10 + 6}px`;
+        partikel.style.height = partikel.style.width;
+        partikel.style.backgroundColor = ['#ffd43b', '#ff922b', '#4dabf7', '#ff8787', '#69db7c'][Math.floor(Math.random() * 5)];
+        partikel.style.animationDuration = `${Math.random() * 2 + 1.5}s`;
+        sCont.appendChild(partikel);
+      }
+    }
+  </script>
+</body>
+</html>
